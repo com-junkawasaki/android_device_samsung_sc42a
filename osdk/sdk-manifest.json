@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-android-device-samsung-sc42a-v1",
+  "ontologyApiName": "comJunkawasakiAndroidDeviceSamsungSc42a",
+  "ontologySha256": "842bc93daa5778551f1ebb1a5a6f05471caf40b7d84dc9985de0e3fc05e40bef",
+  "ontologyMetadataSha256": "47e66877134ba5f891915916ddd52e4f011ff19eb22809bfb456ba9018f725f9",
+  "sdkTreeSha256": "259f24aa1fc46b5383ced30ef1104b817e22cda54415b0f93d3ab7440e94c7c3",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2a5de5646173424c59961db5116e7ab4365e74a5415818c58bf2c4cd6c7f9e6d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "011e37de0fdc333e8fa647d37cdcc6526be5aa569803044b666771acca515d8b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "80e1904d15a1337c35e0bedfdda2420518ae1f85e37283a212499ce8fd603922"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteRecoveryImage.ts",
+      "sha256": "031690f18f03107cc18d4a7c2ee8eeb5f4034113542b9b2fd93caebd0fc12975"
+    },
+    {
+      "path": "sdk/ontology/actions/registerDeviceModel.ts",
+      "sha256": "6cf07b2c565e9aecc1d66ef7b5618d0e30a9efab0281cbd84d690d9f7416743c"
+    },
+    {
+      "path": "sdk/ontology/actions/triggerCiWorkflow.ts",
+      "sha256": "ed24c947ab5fb83a2f711e1f431427b1cff2ee687df570dd4bb8539ede56ea9f"
+    },
+    {
+      "path": "sdk/ontology/actions/updatePlatformConfig.ts",
+      "sha256": "82817e6e18aab0754bc243c106e5acd20930d3c00322baab8c5d3d6c21a47b40"
+    },
+    {
+      "path": "sdk/ontology/actions/validateBuildRecipe.ts",
+      "sha256": "29a37287ba26909b05f4c88c73a76353e9649ae96ee672d91e85b43495ddb242"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "686a11bdfd038f9443760c881c285671ce03ef176ad44aae90a32e169bb993af"
+    },
+    {
+      "path": "sdk/ontology/objects/BuildRecipe.ts",
+      "sha256": "9feac935ca1458f4aaf4b603bd33989a6346a052bb301d41e55f4b01d11b114c"
+    },
+    {
+      "path": "sdk/ontology/objects/CiWorkflow.ts",
+      "sha256": "462a3e88d8b1d963d0396639da297331f8b88f45c8929b6108ffd4e72e568dcb"
+    },
+    {
+      "path": "sdk/ontology/objects/DeviceModel.ts",
+      "sha256": "2b5a5b3ea65b90ccb599b48a21957e431fbdb4e5e029fe9c5eb56082d707cb30"
+    },
+    {
+      "path": "sdk/ontology/objects/PlatformConfig.ts",
+      "sha256": "272e387044214048b64dec60dbc670df75137c708ea4d754cec5c44ed08a1e6b"
+    },
+    {
+      "path": "sdk/ontology/objects/RecoveryImage.ts",
+      "sha256": "449421755d3e6975d93698d3944cc3647ca4ab43e96bc9995b491021106d042f"
+    },
+    {
+      "path": "sdk/ontology/objects/RecoveryMountPoint.ts",
+      "sha256": "a7c0d5a0dd40a550ec803cb90b37b1b0e6e6fc77f6a231144f1b59089ba8b294"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "c79164d7838473179dde1115e613d9ca148eac2bb01887d963096b2dcb8eabb3"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "5036f9451fff254a43530ccf99e48d2c0c83c8f67b1b192e35c11de7b741a6e6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

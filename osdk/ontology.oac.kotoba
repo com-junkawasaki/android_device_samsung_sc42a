@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/android_device_samsung_sc42a
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.samsungsc42arecoverybuild.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/android_device_samsung_sc42a")
+  (:iri-base "https://itonami.cloud/ns/samsung-sc42a-recovery-build#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :samsung-sc42a-recovery-build/DeviceModel
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :samsung-sc42a-recovery-build/entityId)
+    (:required [:samsung-sc42a-recovery-build/entityId :samsung-sc42a-recovery-build/modelCode :samsung-sc42a-recovery-build/socPlatform :samsung-sc42a-recovery-build/carrierVariant :samsung-sc42a-recovery-build/isFlagship])
+    (:invariant "Each DeviceModel must have a unique modelCode and a non-empty socPlatform.")
+    (:meaning "Authoritative registry of Samsung device model codes and their SoC platform mappings."))
+
+  (class :samsung-sc42a-recovery-build/BuildRecipe
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :samsung-sc42a-recovery-build/entityId)
+    (:required [:samsung-sc42a-recovery-build/entityId :samsung-sc42a-recovery-build/recipePath :samsung-sc42a-recovery-build/recipeType :samsung-sc42a-recovery-build/lineCount :samsung-sc42a-recovery-build/lastModified])
+    (:invariant "A BuildRecipe with recipeType 'board-config' must not contain product-level include directives.")
+    (:meaning "Ensures that all Makefile-based build recipes reference valid paths and contain no circular dependencies."))
+
+  (class :samsung-sc42a-recovery-build/RecoveryImage
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :samsung-sc42a-recovery-build/entityId)
+    (:required [:samsung-sc42a-recovery-build/entityId :samsung-sc42a-recovery-build/imageName :samsung-sc42a-recovery-build/imageSizeBytes :samsung-sc42a-recovery-build/buildTimestamp :samsung-sc42a-recovery-build/isVerified])
+    (:invariant "A RecoveryImage cannot be promoted (isVerified=true) unless imageSizeBytes is greater than zero.")
+    (:meaning "Controls promotion of recovery images by enforcing verification and size constraints."))
+
+  (class :samsung-sc42a-recovery-build/PlatformConfig
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :samsung-sc42a-recovery-build/entityId)
+    (:required [:samsung-sc42a-recovery-build/entityId :samsung-sc42a-recovery-build/socName :samsung-sc42a-recovery-build/initScriptPath :samsung-sc42a-recovery-build/ueventdPath :samsung-sc42a-recovery-build/hasDtboBlob])
+    (:invariant "If hasDtboBlob is true, then a valid recovery_dtbo path must exist in the prebuilt directory.")
+    (:meaning "Manages Exynos7884B-specific init scripts, ueventd rules, and DTBO blob consistency."))
+
+  (class :samsung-sc42a-recovery-build/CiWorkflow
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :samsung-sc42a-recovery-build/entityId)
+    (:required [:samsung-sc42a-recovery-build/entityId :samsung-sc42a-recovery-build/workflowName :samsung-sc42a-recovery-build/triggerBranch :samsung-sc42a-recovery-build/runnerOs :samsung-sc42a-recovery-build/isNightly])
+    (:invariant "Every RecoveryMountPoint with isReadOnly=false must have a writable deviceNode path.")
+    (:meaning "Validates that all RecoveryMountPoint entries in recovery.fstab reference existing device nodes."))
+
+  (class :samsung-sc42a-recovery-build/RecoveryMountPoint
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :samsung-sc42a-recovery-build/entityId)
+    (:required [:samsung-sc42a-recovery-build/entityId :samsung-sc42a-recovery-build/mountPath :samsung-sc42a-recovery-build/filesystemType :samsung-sc42a-recovery-build/deviceNode :samsung-sc42a-recovery-build/isReadOnly])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A filesystem mount point defined in recovery.fstab for the recovery environment."))
+
+  (relation :samsung-sc42a-recovery-build/deviceModelHasBuildRecipe
+    (:from :samsung-sc42a-recovery-build/DeviceModel)
+    (:to :samsung-sc42a-recovery-build/BuildRecipe)
+    (:foreign-key :samsung-sc42a-recovery-build/entityId))
+
+  (relation :samsung-sc42a-recovery-build/buildRecipeProducesRecoveryImage
+    (:from :samsung-sc42a-recovery-build/BuildRecipe)
+    (:to :samsung-sc42a-recovery-build/RecoveryImage)
+    (:foreign-key :samsung-sc42a-recovery-build/entityId))
+
+  (relation :samsung-sc42a-recovery-build/deviceModelUsesPlatformConfig
+    (:from :samsung-sc42a-recovery-build/DeviceModel)
+    (:to :samsung-sc42a-recovery-build/PlatformConfig)
+    (:foreign-key :samsung-sc42a-recovery-build/entityId))
+
+  (relation :samsung-sc42a-recovery-build/ciWorkflowBuildsRecoveryImage
+    (:from :samsung-sc42a-recovery-build/CiWorkflow)
+    (:to :samsung-sc42a-recovery-build/RecoveryImage)
+    (:foreign-key :samsung-sc42a-recovery-build/entityId))
+
+  (relation :samsung-sc42a-recovery-build/platformConfigDefinesMountPoints
+    (:from :samsung-sc42a-recovery-build/PlatformConfig)
+    (:to :samsung-sc42a-recovery-build/RecoveryMountPoint)
+    (:foreign-key :samsung-sc42a-recovery-build/entityId))
+
+  (cross-relation :samsung-sc42a-recovery-build/samsungSc42aRecoveryBuildToRepositoryAnchor
+    (:from :samsung-sc42a-recovery-build/DeviceModel)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :samsung-sc42a-recovery-build/repositoryAnchorId))
+
+  (cross-relation :samsung-sc42a-recovery-build/samsungSc42aRecoveryBuildToCanonicalParent
+    (:from :samsung-sc42a-recovery-build/DeviceModel)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :samsung-sc42a-recovery-build/canonicalTargetId))
+
+  (action :samsung-sc42a-recovery-build/register-device-model
+    (:target :samsung-sc42a-recovery-build/DeviceModel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new Samsung device model variant into the ontology with its SoC platform and carrier details."))
+
+  (action :samsung-sc42a-recovery-build/validate-build-recipe
+    (:target :samsung-sc42a-recovery-build/BuildRecipe)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs syntax and dependency checks on a Makefile-based build recipe to ensure correctness before invocation."))
+
+  (action :samsung-sc42a-recovery-build/promote-recovery-image
+    (:target :samsung-sc42a-recovery-build/RecoveryImage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a recovery image as verified and promotes it for distribution by setting the isVerified flag."))
+
+  (action :samsung-sc42a-recovery-build/update-platform-config
+    (:target :samsung-sc42a-recovery-build/PlatformConfig)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates Exynos7884B platform configuration paths and DTBO blob status after a repository sync."))
+
+  (action :samsung-sc42a-recovery-build/trigger-ci-workflow
+    (:target :samsung-sc42a-recovery-build/CiWorkflow)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Manually triggers the GitHub Actions TWRP build workflow for a specified branch."))
+
+)

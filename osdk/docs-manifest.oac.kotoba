@@ -1,0 +1,12 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/android_device_samsung_sc42a
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.samsungsc42arecoverybuild.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/android_device_samsung_sc42a")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 0)
+  (:full-text-held false)
+
+)
